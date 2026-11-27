@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { StyleSheet, Text, TextInput, TextInputProps, View } from 'react-native';
+import { StyleSheet, Text, TextInput, type TextInputInstance, TextInputProps, View } from 'react-native';
 
 import { colors } from '../theme/colors';
 import { fonts, radius, text } from '../theme/typography';
@@ -11,7 +11,7 @@ type Props = TextInputProps & {
   prefix?: string;
 };
 
-export const TextField = forwardRef<TextInput, Props>(function TextField(
+export const TextField = forwardRef<TextInputInstance, Props>(function TextField(
   { label, error, style, multiline, prefix, ...inputProps },
   ref,
 ) {

@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type ViewInstance } from 'react-native';
 
 import { fonts } from '../theme/typography';
 import { coupleInitials, splitCoupleNames } from '../utils/names';
@@ -23,7 +23,7 @@ const COVER = {
 // Portada cuadrada para la playlist de Spotify: las iniciales de los novios (como el sello del
 // sobre), sus nombres, "Nuestra playlist" y la fecha. Todo se dibuja en proporción al tamaño, así
 // la misma vista sirve para mostrarla chica y para guardarla grande como imagen.
-export const PlaylistCover = forwardRef<View, Props>(function PlaylistCover({ coupleNames, date, size }, ref) {
+export const PlaylistCover = forwardRef<ViewInstance, Props>(function PlaylistCover({ coupleNames, date, size }, ref) {
   const unit = size / 300;
   const initials = coupleInitials(coupleNames);
   const names = splitCoupleNames(coupleNames).join(' y ');

@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
 import { useRef } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, type TextInputInstance, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { FooterLink } from '../../components/FooterLink';
@@ -19,7 +19,7 @@ export default function LoginScreen() {
   const { email, setEmail, password, setPassword, fieldErrors, formError, loading, handleLogin } =
     useLogin();
   const { googleError, googleLoading, handleGoogle } = useGoogleSignIn();
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   return (
     <Screen

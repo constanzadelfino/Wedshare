@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef } from 'react';
-import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, type TextInputInstance, View } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { Button } from '../../components/Button';
@@ -28,8 +28,8 @@ const iconProps = {
 export default function CrearEventoScreen() {
   const editing = useLocalSearchParams<{ editar?: string }>().editar === '1';
   const form = useEventForm(editing, () => router.back());
-  const dateRef = useRef<TextInput>(null);
-  const venueRef = useRef<TextInput>(null);
+  const dateRef = useRef<TextInputInstance>(null);
+  const venueRef = useRef<TextInputInstance>(null);
 
   return (
     <Screen

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
-import { NativeScrollEvent, NativeSyntheticEvent, ScrollView, useWindowDimensions } from 'react-native';
+import { NativeScrollEvent, NativeSyntheticEvent, type ScrollViewInstance, useWindowDimensions } from 'react-native';
 
 import { hasSeenIntro, markIntroSeen } from '../services/onboardingStorage';
 
@@ -27,7 +27,7 @@ export const INTRO_SLIDES = [
 // Al terminar (o saltearla) se recuerda, para no mostrarla de nuevo.
 export function useIntro() {
   const { width } = useWindowDimensions();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const [index, setIndex] = useState(0);
   const isLast = index === INTRO_SLIDES.length - 1;
 
