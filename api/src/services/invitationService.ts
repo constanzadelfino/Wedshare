@@ -4,6 +4,7 @@ import { Prisma } from '../../generated/prisma/client';
 import { prisma } from '../lib/prisma';
 import { getStorageClient, publicPhotoUrl } from '../lib/storage';
 import { InvitationData, isRsvpClosed, RsvpInput } from '../models/invitation';
+import { FREE_MAX_GUESTS, PlanId } from '../models/plan';
 import { toGiftData } from './giftService';
 import { notifyOwner, rsvpMessage } from './pushService';
 
@@ -96,8 +97,18 @@ function toInvitationEvent(event: EventWithDetails): InvitationData['event'] {
 
 export const INACTIVE_MESSAGE = 'Esta invitación todavía no está disponible. Probá de nuevo más tarde.';
 
-// Devuelve null si no hay ningún grupo con ese token, e "inactive" si los novios todavía
-// no eligieron su paquete (los links se activan con el pago).
+// Sin paquete los links funcionan con el gratis, hasta FREE_MAX_GUESTS personas. Si cargaron
+// más sin pagar (por ejemplo, de antes de existir el gratis), no se abren hasta que paguen.
+async function isInactive(eventId: string, plan: PlanId | null) {
+  if (plan) {
+    return false;
+  }
+  const guests = await prisma.guest.count({ where: { group: { eventId } } });
+  return guests > FREE_MAX_GUESTS;
+}
+
+// Devuelve null si no hay ningún grupo con ese token, e "inactive" si se pasaron del gratis
+// sin elegir un paquete.
 export async function getInvitation(inviteToken: string): Promise<InvitationData | null | 'inactive'> {
   const group = await prisma.guestGroup.findUnique({
     where: { inviteToken },
@@ -106,7 +117,7 @@ export async function getInvitation(inviteToken: string): Promise<InvitationData
   if (!group) {
     return null;
   }
-  if (!group.event.plan) {
+  if (await isInactive(group.eventId, group.event.plan)) {
     return 'inactive';
   }
 
@@ -164,7 +175,7 @@ export async function saveRsvp(inviteToken: string, input: RsvpInput, mode: 'cre
   if (!group) {
     throw new RsvpError('No encontramos esta invitación. Revisá el link que te mandaron.', 404);
   }
-  if (!group.event.plan) {
+  if (await isInactive(group.eventId, group.event.plan)) {
     throw new RsvpError(INACTIVE_MESSAGE, 403);
   }
 

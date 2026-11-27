@@ -64,12 +64,16 @@ export default function PaquetesScreen() {
           <Text style={text.body}>
             {current
               ? `Tenés ${currentName}. Si necesitás más lugar, pasá a Wedshare Plus pagando la diferencia.`
-              : 'Con el gratis armás toda la invitación y la ves en la vista previa. Para que tus invitados puedan abrir sus links, elegí Wedshare o Wedshare Plus: se pagan una sola vez.'}
+              : `Con el gratis todo funciona hasta ${plans.info?.freeMaxGuests ?? 30} personas. Si vas a invitar a más, elegí Wedshare o Wedshare Plus: se pagan una sola vez.`}
           </Text>
 
           <View style={styles.list} accessibilityRole="radiogroup">
             {current ? null : (
-              <FreeOption selected={plans.selected === 'free'} onSelect={() => plans.setSelected('free')} />
+              <FreeOption
+                maxGuests={plans.info?.freeMaxGuests ?? 30}
+                selected={plans.selected === 'free'}
+                onSelect={() => plans.setSelected('free')}
+              />
             )}
             {plans.info?.plans.map((plan) => (
               <PlanOption
@@ -83,7 +87,7 @@ export default function PaquetesScreen() {
           </View>
 
           <Text style={styles.footnote}>
-            Wedshare y Wedshare Plus incluyen las plantillas, la confirmación por familia, regalos, playlist, historia y
+            Todos incluyen las plantillas, la confirmación por familia, regalos, playlist, historia y
             álbum, el QR de ingreso y los avisos al celular. Tenés {plans.info?.guestCount ?? 0}{' '}
             {plans.info?.guestCount === 1 ? 'persona cargada' : 'personas cargadas'}.
           </Text>
@@ -97,7 +101,7 @@ export default function PaquetesScreen() {
 }
 
 // El gratis: es el que tienen mientras no pagaron. Elegirlo deja todo como está.
-function FreeOption({ selected, onSelect }: { selected: boolean; onSelect: () => void }) {
+function FreeOption({ maxGuests, selected, onSelect }: { maxGuests: number; selected: boolean; onSelect: () => void }) {
   return (
     <Pressable
       onPress={onSelect}
@@ -110,7 +114,7 @@ function FreeOption({ selected, onSelect }: { selected: boolean; onSelect: () =>
       </View>
       <View style={styles.optionTexts}>
         <Text style={styles.optionName}>Gratis</Text>
-        <Text style={styles.optionDetail}>Armás todo y lo ves en la vista previa. Los links no se abren.</Text>
+        <Text style={styles.optionDetail}>Hasta {maxGuests} personas</Text>
         <Text style={styles.current}>Tu paquete</Text>
       </View>
       <View style={styles.prices}>

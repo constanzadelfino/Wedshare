@@ -47,7 +47,8 @@ export default function InvitacionListaScreen() {
         dress code, la playlist, la historia de ustedes y la lista de regalos.
       </Text>
       <Text style={[text.body, styles.center]}>
-        Cuando esté como la querés, cargá a tus invitados y elegí un paquete para mandarles el link.
+        Cuando esté como la querés, cargá a tus invitados y mandales el link. Con el gratis podés invitar
+        hasta 30 personas.
       </Text>
     </Screen>
   );

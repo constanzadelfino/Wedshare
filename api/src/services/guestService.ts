@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { Guest, GuestGroup, Rsvp } from '../../generated/prisma/client';
 import { prisma } from '../lib/prisma';
 import { GuestGroupData, GuestGroupInput, GuestGroupUpdate } from '../models/guest';
-import { PLAN_LIMIT_ERROR, PLANS } from '../models/plan';
+import { maxGuestsFor, PLAN_LIMIT_ERROR } from '../models/plan';
 
 // Los grupos se buscan siempre a través del evento del usuario:
 // cada pareja solo ve y toca a sus invitados.
@@ -31,14 +31,13 @@ function newInviteToken() {
 
 const withGuests = { guests: { orderBy: { createdAt: 'asc' } }, rsvp: true } as const;
 
-// El paquete Wedshare tiene un máximo de personas.
+// El gratis y el paquete Wedshare tienen un máximo de personas.
 export class GuestLimitError extends Error {}
 
 // Revisa que, con las personas de este grupo, no se pase del máximo del paquete.
-// Sin paquete todavía no hay límite: se controla al elegirlo.
 async function checkGuestLimit(eventId: string, groupGuests: number, groupId?: string) {
   const event = await prisma.event.findUniqueOrThrow({ where: { id: eventId }, select: { plan: true } });
-  const max = event.plan ? PLANS[event.plan].maxGuests : null;
+  const max = maxGuestsFor(event.plan);
   if (max === null) {
     return;
   }
@@ -46,7 +45,7 @@ async function checkGuestLimit(eventId: string, groupGuests: number, groupId?: s
     where: { group: { eventId, ...(groupId ? { id: { not: groupId } } : {}) } },
   });
   if (others + groupGuests > max) {
-    throw new GuestLimitError(PLAN_LIMIT_ERROR(max));
+    throw new GuestLimitError(PLAN_LIMIT_ERROR(event.plan, max));
   }
 }
 

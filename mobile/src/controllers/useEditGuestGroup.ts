@@ -1,5 +1,4 @@
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { familyName, familySurname, GuestGroup, isSingleGuest } from '../models/Guest';
 import { ApiError } from '../services/apiClient';
@@ -52,8 +51,6 @@ export function useEditGuestGroup(groupId: string, onDone: () => void) {
   const [group, setGroup] = useState<GuestGroup | null>(null);
   const [coupleNames, setCoupleNames] = useState<string | null>(null);
   const [rsvpDeadline, setRsvpDeadline] = useState<string | null>(null);
-  // Sin paquete, los links todavía no se abren: compartir lleva a elegirlo.
-  const [hasPlan, setHasPlan] = useState(true);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string>();
 
@@ -79,7 +76,6 @@ export function useEditGuestGroup(groupId: string, onDone: () => void) {
         setGroup(found);
         setCoupleNames(event?.coupleNames ?? null);
         setRsvpDeadline(event?.rsvpDeadline ?? null);
-        setHasPlan(!!event?.plan);
         setSingle(isSingleGuest(found));
         // En las familias se edita solo el apellido; "Familia" va fijo en el campo.
         setName(isSingleGuest(found) ? found.name : familySurname(found.name));
@@ -89,15 +85,6 @@ export function useEditGuestGroup(groupId: string, onDone: () => void) {
       .catch((error) => setLoadError(errorMessage(error, 'No pudimos cargar la familia.')))
       .finally(() => setLoading(false));
   }, [groupId]);
-
-  // Al volver de la pantalla de paquetes, se revisa si ya lo eligieron.
-  useFocusEffect(
-    useCallback(() => {
-      getMyEvent()
-        .then((event) => setHasPlan(!!event?.plan))
-        .catch(() => {});
-    }, []),
-  );
 
   const link = group ? buildInviteLink(group.inviteToken) : null;
   const LINK_MISSING = 'Falta configurar la dirección de la invitación (EXPO_PUBLIC_INVITE_URL). Reiniciá Expo.';
@@ -204,7 +191,6 @@ export function useEditGuestGroup(groupId: string, onDone: () => void) {
     single,
     link,
     hasPhone: !!group?.phone,
-    needsPlan: !hasPlan,
     shareMessage,
     handleSend,
     handleCopy,

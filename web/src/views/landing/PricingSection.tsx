@@ -1,6 +1,7 @@
-// Precios: los dos paquetes. Armar la invitación es gratis; se paga para enviarla.
-// Los precios tienen que coincidir con api/src/models/plan.ts.
+// Precios: el gratis y los dos paquetes. Los precios y el límite del gratis tienen que
+// coincidir con api/src/models/plan.ts.
 const PLANS = [
+  { name: 'Gratis', price: '$0', limit: 'Hasta 30 personas' },
   { name: 'Wedshare', price: '$35.000', limit: 'Hasta 150 personas' },
   { name: 'Wedshare Plus', price: '$55.000', limit: 'Sin límite de personas' },
 ];
@@ -25,7 +26,7 @@ export function PricingSection() {
             Precios
           </div>
           <h2 className="lp-h2" style={{ color: '#2E2418' }}>
-            Un solo pago por casamiento
+            Gratis hasta 30 personas
           </h2>
           <p
             className="lp-lead"
@@ -37,11 +38,11 @@ export function PricingSection() {
               marginRight: 'auto',
             }}
           >
-            Armar la invitación y verla terminada es gratis. Cuando la quieras enviar, elegís el paquete
-            según la cantidad de invitados.
+            Con hasta 30 personas, Wedshare es gratis y funciona completo. Si invitás a más, elegís un
+            paquete según la cantidad de invitados y lo pagás una sola vez.
           </p>
         </div>
-        <div className="lp-cols2" style={{ marginTop: '40px' }}>
+        <div className="lp-grid3" style={{ marginTop: '40px' }}>
           {PLANS.map((plan) => (
             <div key={plan.name} style={card}>
               <span style={{ fontSize: '14px', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7A5B22' }}>
@@ -62,7 +63,7 @@ export function PricingSection() {
             color: 'color-mix(in srgb, #2E2418 72%, #F7F1E6)',
           }}
         >
-          Los dos incluyen todas las plantillas, la confirmación por familia, regalos, playlist, el QR de
+          Todos incluyen las plantillas, la confirmación por familia, regalos, playlist, el QR de
           ingreso y los avisos al celular. El pago se hace con Mercado Pago.
         </p>
       </div>

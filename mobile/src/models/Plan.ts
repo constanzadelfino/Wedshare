@@ -18,8 +18,14 @@ export type PlansInfo = {
   current: PlanId | null;
   // Personas cargadas en Invitados.
   guestCount: number;
+  // Máximo de personas del gratis.
+  freeMaxGuests: number;
   plans: Plan[];
 };
+
+// Personas que entran en el gratis. Es el mismo número que FREE_MAX_GUESTS de la API; se
+// usa solo para saber cuándo avisar en Invitados.
+export const FREE_MAX_GUESTS = 30;
 
 // Nombre del paquete que tienen, para mostrarlo en la app. Sin pagar tienen el gratis.
 export function planName(plan: PlanId | null) {

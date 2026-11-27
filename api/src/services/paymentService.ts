@@ -1,5 +1,5 @@
 import { prisma } from '../lib/prisma';
-import { isPlanId, PlanId, PLANS, PlansData, priceToReach } from '../models/plan';
+import { FREE_MAX_GUESTS, isPlanId, PlanId, PLANS, PlansData, priceToReach } from '../models/plan';
 
 // Cobro de los paquetes con Mercado Pago (Checkout Pro). Wedshare crea una "preferencia"
 // de pago, los novios pagan en la página de Mercado Pago y después la API consulta el pago
@@ -63,6 +63,7 @@ export async function getPlans(eventId: string): Promise<PlansData> {
   return {
     current: event.plan,
     guestCount,
+    freeMaxGuests: FREE_MAX_GUESTS,
     plans: Object.values(PLANS).map((plan) => ({ ...plan, priceToPay: priceToReach(event.plan, plan.id) })),
   };
 }

@@ -12,6 +12,7 @@ import { SearchField } from '../../../components/SearchField';
 import { GuestFilter, useGuests } from '../../../controllers/useGuests';
 import { useMyEvent } from '../../../controllers/useMyEvent';
 import { isSingleGuest } from '../../../models/Guest';
+import { FREE_MAX_GUESTS } from '../../../models/Plan';
 import { colors } from '../../../theme/colors';
 import { fonts, text } from '../../../theme/typography';
 
@@ -24,9 +25,10 @@ const FILTERS: { value: GuestFilter; label: string }[] = [
 
 export default function InvitadosScreen() {
   const guests = useGuests();
-  // Sin paquete los links no se abren: se avisa acá, que es desde donde se envían.
+  // El gratis llega hasta FREE_MAX_GUESTS personas: al llegar, se avisa acá que para sumar
+  // más hay que elegir un paquete.
   const { event } = useMyEvent();
-  const needsPlan = !!event && event.plan === null;
+  const needsPlan = !!event && event.plan === null && guests.counts.all >= FREE_MAX_GUESTS;
   const isEmpty = !guests.loading && !guests.error && !guests.noEvent && guests.groups.length === 0;
 
   return (
@@ -143,7 +145,9 @@ function PlanNotice() {
       accessibilityHint="Abre los paquetes"
       style={({ pressed }) => [styles.notice, pressed && styles.pressed]}
     >
-      <Text style={styles.noticeText}>Para enviar los links a tus invitados, elegí un paquete.</Text>
+      <Text style={styles.noticeText}>
+        Llegaste a las {FREE_MAX_GUESTS} personas del gratis. Para invitar a más, elegí un paquete.
+      </Text>
       <View style={styles.noticeLink}>
         <Text style={text.link}>Ver paquetes</Text>
         <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke={colors.accentText} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
