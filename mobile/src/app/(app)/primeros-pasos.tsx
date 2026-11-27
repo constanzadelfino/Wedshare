@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Path } from 'react-native-svg';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 import { Button } from '../../components/Button';
 import { FormError } from '../../components/FormError';
 import { Logo } from '../../components/Logo';
+import { PlaceSuggestionList } from '../../components/PlaceSuggestionList';
 import { Screen } from '../../components/Screen';
 import { TextField } from '../../components/TextField';
 import { FIRST_STEPS_QUESTIONS, useFirstSteps } from '../../controllers/useFirstSteps';
@@ -26,9 +27,9 @@ const QUESTIONS = {
   },
   venue: {
     title: '¿Dónde lo festejan?',
-    help: 'El salón o la dirección. Después podés sumar la ceremonia y el civil.',
+    help: 'Buscá el salón en Google Maps o escribí el nombre. Después podés sumar la ceremonia y el civil.',
     label: 'Lugar',
-    placeholder: 'Salón o dirección',
+    placeholder: 'Buscá el salón o la dirección',
   },
 } as const;
 
@@ -116,9 +117,40 @@ export default function PrimerosPasosScreen() {
         autoCapitalize={form.question === 'names' ? 'words' : 'sentences'}
         keyboardType={form.question === 'date' ? 'number-pad' : 'default'}
         maxLength={form.question === 'date' ? 10 : undefined}
+        autoCorrect={form.question === 'venue' ? false : undefined}
         returnKeyType="next"
         onSubmitEditing={form.next}
       />
+
+      {form.question === 'venue' ? (
+        <>
+          {form.searching ? <ActivityIndicator color={colors.accent} style={styles.searching} /> : null}
+          <PlaceSuggestionList suggestions={form.suggestions} onSelect={form.selectPlace} />
+          {form.selectedPlace ? (
+            <>
+              <View style={styles.mapNote}>
+                <Svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke={colors.accent} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                  <Path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <Circle cx={12} cy={10} r={3} />
+                </Svg>
+                <Text style={styles.mapNoteText}>{form.selectedPlace.address}</Text>
+              </View>
+              <TextField
+                label="¿A qué hora empieza? (opcional)"
+                placeholder="HH:MM"
+                value={form.time}
+                onChangeText={form.setTime}
+                keyboardType="number-pad"
+                maxLength={5}
+              />
+              <Text style={styles.hint}>
+                Si la ponés, armamos el festejo con la dirección para que tus invitados tengan el
+                "Cómo llegar".
+              </Text>
+            </>
+          ) : null}
+        </>
+      ) : null}
     </Screen>
   );
 }
@@ -163,6 +195,27 @@ const styles = StyleSheet.create({
   },
   segmentDone: {
     backgroundColor: colors.accent,
+  },
+  searching: {
+    alignSelf: 'flex-start',
+  },
+  mapNote: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  mapNoteText: {
+    ...text.link,
+    flex: 1,
+    fontSize: 13,
+  },
+  hint: {
+    fontFamily: fonts.regular,
+    fontStyle: 'normal',
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.textSecondary,
+    marginTop: -12,
   },
   footer: {
     width: '100%',
