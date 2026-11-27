@@ -51,6 +51,7 @@ function toEventData(event: Event): EventData {
     albumPhotoUrls: storage ? event.albumPhotos.map((path) => publicPhotoUrl(storage, path)) : [],
     closingPhrase: event.closingPhrase,
     template: event.template,
+    plan: event.plan,
   };
 }
 

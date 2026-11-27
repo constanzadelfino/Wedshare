@@ -62,11 +62,20 @@ export default function EditarGrupoScreen() {
             <Text style={styles.link} numberOfLines={1} ellipsizeMode="middle">
               {form.link ?? 'Link no disponible'}
             </Text>
+            {form.needsPlan ? (
+              <Text style={styles.shareMessage}>
+                Para enviar los links a tus invitados, elegí tu paquete. Se paga una sola vez.
+              </Text>
+            ) : null}
             <Button
               title={form.hasPhone ? 'Enviar por WhatsApp' : 'Compartir invitación'}
-              onPress={form.handleSend}
+              onPress={form.needsPlan ? () => router.push('/paquetes') : form.handleSend}
             />
-            <Button title="Copiar link" variant="outline" onPress={form.handleCopy} />
+            <Button
+              title="Copiar link"
+              variant="outline"
+              onPress={form.needsPlan ? () => router.push('/paquetes') : form.handleCopy}
+            />
             {form.shareMessage ? <Text style={styles.shareMessage}>{form.shareMessage}</Text> : null}
           </View>
 

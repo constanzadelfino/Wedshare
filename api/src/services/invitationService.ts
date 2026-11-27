@@ -94,14 +94,20 @@ function toInvitationEvent(event: EventWithDetails): InvitationData['event'] {
   };
 }
 
-// Devuelve null si no hay ningún grupo con ese token.
-export async function getInvitation(inviteToken: string): Promise<InvitationData | null> {
+export const INACTIVE_MESSAGE = 'Esta invitación todavía no está disponible. Probá de nuevo más tarde.';
+
+// Devuelve null si no hay ningún grupo con ese token, e "inactive" si los novios todavía
+// no eligieron su paquete (los links se activan con el pago).
+export async function getInvitation(inviteToken: string): Promise<InvitationData | null | 'inactive'> {
   const group = await prisma.guestGroup.findUnique({
     where: { inviteToken },
     include: invitationInclude,
   });
   if (!group) {
     return null;
+  }
+  if (!group.event.plan) {
+    return 'inactive';
   }
 
   const anyoneConfirmed = group.guests.some((guest) => guest.status === 'confirmed');
@@ -152,11 +158,14 @@ export async function saveRsvp(inviteToken: string, input: RsvpInput, mode: 'cre
     include: {
       guests: { select: { id: true, name: true } },
       rsvp: true,
-      event: { select: { rsvpDeadline: true, ownerId: true } },
+      event: { select: { rsvpDeadline: true, ownerId: true, plan: true } },
     },
   });
   if (!group) {
     throw new RsvpError('No encontramos esta invitación. Revisá el link que te mandaron.', 404);
+  }
+  if (!group.event.plan) {
+    throw new RsvpError(INACTIVE_MESSAGE, 403);
   }
 
   const deadline = group.event.rsvpDeadline ? fromDbDate(group.event.rsvpDeadline) : null;
@@ -224,5 +233,5 @@ export async function saveRsvp(inviteToken: string, input: RsvpInput, mode: 'cre
     }),
   );
 
-  return (await getInvitation(inviteToken))!;
+  return (await getInvitation(inviteToken)) as InvitationData;
 }

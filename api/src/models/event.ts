@@ -46,6 +46,8 @@ export type EventData = {
   closingPhrase: string | null;
   // Plantilla de la invitación.
   template: TemplateId;
+  // Paquete pagado; null mientras no lo eligieron (los links no se abren).
+  plan: 'basic' | 'plus' | null;
 };
 
 // Lo que la app puede mandar al crear o editar. Las fotos se suben por otra ruta y

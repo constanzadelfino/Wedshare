@@ -9,6 +9,7 @@ import { HeroSection } from './HeroSection';
 import { HowItWorksSection } from './HowItWorksSection';
 import { LandingFooter } from './LandingFooter';
 import { LandingHeader } from './LandingHeader';
+import { PricingSection } from './PricingSection';
 import { ProposalSection } from './ProposalSection';
 import { TemplatesSection } from './TemplatesSection';
 import './landing.css';
@@ -33,6 +34,7 @@ export function LandingPage() {
         <HowItWorksSection />
         <TemplatesSection />
         <GuestsSection />
+        <PricingSection />
         <FaqSection />
         <FinalCtaSection />
       </main>

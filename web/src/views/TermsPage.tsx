@@ -54,9 +54,15 @@ export function TermsPage() {
 
       <LegalSection title="5. Regalos y servicios de otras empresas">
         <p>
-          Wedshare no maneja dinero. Los botones de regalos abren los links de pago o de productos que cargan los
-          novios, y los datos de la cuenta bancaria los escriben ellos mismos. Cualquier pago o transferencia se
-          hace por fuera de Wedshare, entre el invitado y los novios o el comercio que corresponda.
+          Wedshare no maneja el dinero de los regalos. Los botones de regalos abren los links de pago o de
+          productos que cargan los novios, y los datos de la cuenta bancaria los escriben ellos mismos. Cualquier
+          pago o transferencia se hace por fuera de Wedshare, entre el invitado y los novios o el comercio que
+          corresponda.
+        </p>
+        <p>
+          Armar la invitación es gratis. Para enviar los links a los invitados, los novios pagan una sola vez un
+          paquete (Wedshare, hasta 150 personas, o Wedshare Plus, sin límite) con Mercado Pago. El pago es por
+          casamiento y no se renueva.
         </p>
         <p>
           La invitación también puede mostrar el reproductor de Spotify y abrir Google Maps o Google Calendar. Esos

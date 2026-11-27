@@ -45,6 +45,9 @@ async function main() {
       venue: 'Salón de ejemplo',
       playlistEnabled: false,
       giftsEnabled: true,
+      // El ejemplo de la landing tiene que abrirse siempre.
+      plan: 'plus',
+      paidAt: new Date(),
       welcomeMessage:
         'Después de muchos años juntos, decidimos casarnos. Nos encantaría que nos acompañes en este día tan especial para nosotros.',
       rsvpDeadline: day('2027-02-20'),

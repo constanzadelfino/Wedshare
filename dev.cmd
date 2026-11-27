@@ -14,6 +14,10 @@ powershell -NoProfile -Command ^
   "$lines += 'EXPO_PUBLIC_API_URL=http://' + $ip + ':3000';" ^
   "$lines += 'EXPO_PUBLIC_INVITE_URL=http://' + $ip + ':5173/invitacion';" ^
   "[IO.File]::WriteAllLines($file, $lines, (New-Object Text.UTF8Encoding $false));" ^
+  "$apiFile = Join-Path (Get-Location) 'api\.env';" ^
+  "$apiLines = [IO.File]::ReadAllLines($apiFile) | Where-Object { $_ -notmatch '^PAYMENT_RETURN_URL=' };" ^
+  "$apiLines += 'PAYMENT_RETURN_URL=http://' + $ip + ':5173/pago';" ^
+  "[IO.File]::WriteAllLines($apiFile, $apiLines, (New-Object Text.UTF8Encoding $false));" ^
   "Write-Host ('API en http://' + $ip + ':3000')"
 if errorlevel 1 (
   pause

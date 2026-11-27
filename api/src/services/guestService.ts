@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { Guest, GuestGroup, Rsvp } from '../../generated/prisma/client';
 import { prisma } from '../lib/prisma';
 import { GuestGroupData, GuestGroupInput, GuestGroupUpdate } from '../models/guest';
+import { PLAN_LIMIT_ERROR, PLANS } from '../models/plan';
 
 // Los grupos se buscan siempre a través del evento del usuario:
 // cada pareja solo ve y toca a sus invitados.
@@ -30,6 +31,25 @@ function newInviteToken() {
 
 const withGuests = { guests: { orderBy: { createdAt: 'asc' } }, rsvp: true } as const;
 
+// El paquete Wedshare tiene un máximo de personas.
+export class GuestLimitError extends Error {}
+
+// Revisa que, con las personas de este grupo, no se pase del máximo del paquete.
+// Sin paquete todavía no hay límite: se controla al elegirlo.
+async function checkGuestLimit(eventId: string, groupGuests: number, groupId?: string) {
+  const event = await prisma.event.findUniqueOrThrow({ where: { id: eventId }, select: { plan: true } });
+  const max = event.plan ? PLANS[event.plan].maxGuests : null;
+  if (max === null) {
+    return;
+  }
+  const others = await prisma.guest.count({
+    where: { group: { eventId, ...(groupId ? { id: { not: groupId } } : {}) } },
+  });
+  if (others + groupGuests > max) {
+    throw new GuestLimitError(PLAN_LIMIT_ERROR(max));
+  }
+}
+
 export async function listGuestGroups(eventId: string) {
   const groups = await prisma.guestGroup.findMany({
     where: { eventId },
@@ -40,6 +60,7 @@ export async function listGuestGroups(eventId: string) {
 }
 
 export async function createGuestGroup(eventId: string, input: GuestGroupInput) {
+  await checkGuestLimit(eventId, input.guests.length);
   const group = await prisma.guestGroup.create({
     data: {
       eventId,
@@ -59,6 +80,9 @@ export async function updateGuestGroup(eventId: string, id: string, input: Guest
   const group = await prisma.guestGroup.findFirst({ where: { id, eventId }, select: { id: true } });
   if (!group) {
     return null;
+  }
+  if (guests) {
+    await checkGuestLimit(eventId, guests.length, id);
   }
 
   await prisma.$transaction(async (tx) => {

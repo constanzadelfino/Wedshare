@@ -11,7 +11,7 @@ export const INTRO_SLIDES = [
   },
   {
     title: 'Compartila por WhatsApp',
-    text: 'Cada familia recibe su propio link. La abren desde el celular, sin instalar nada ni crear una cuenta.',
+    text: 'Cada familia recibe su propio link y la abre desde el celular, sin instalar nada. Armar la invitación es gratis; para enviarla elegís un paquete.',
   },
   {
     title: 'Seguí las respuestas',

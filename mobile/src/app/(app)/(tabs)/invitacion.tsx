@@ -103,6 +103,22 @@ export default function InvitacionScreen() {
               }
             />
             <QuickAction
+              title="Paquete"
+              description={
+                event.plan === 'plus' ? 'Wedshare Plus' : event.plan === 'basic' ? 'Wedshare' : 'Elegilo para enviar los links'
+              }
+              onPress={() => router.push('/paquetes')}
+              icon={
+                <Svg {...quickActionIconProps}>
+                  <Path d="M20 12v9H4v-9" />
+                  <Path d="M2 7h20v5H2z" />
+                  <Path d="M12 21V7" />
+                  <Path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                  <Path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                </Svg>
+              }
+            />
+            <QuickAction
               title="Playlist"
               description="Tu playlist de Spotify"
               onPress={() => router.push('/playlist')}

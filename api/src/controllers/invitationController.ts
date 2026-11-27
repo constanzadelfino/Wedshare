@@ -16,6 +16,10 @@ export async function get(req: Request<TokenParams>, res: Response) {
     res.status(404).json(NOT_FOUND);
     return;
   }
+  if (invitation === 'inactive') {
+    res.status(403).json({ error: invitationService.INACTIVE_MESSAGE, code: 'inactive' });
+    return;
+  }
   res.json(invitation);
 }
 

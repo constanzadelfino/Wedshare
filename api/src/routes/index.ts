@@ -9,6 +9,7 @@ import { eventRoutes } from './eventRoutes';
 import { giftRoutes } from './giftRoutes';
 import { guestGroupRoutes } from './guestGroupRoutes';
 import { invitationRoutes } from './invitationRoutes';
+import { paymentRoutes } from './paymentRoutes';
 import { placesRoutes } from './placesRoutes';
 import { pushTokenRoutes } from './pushTokenRoutes';
 
@@ -26,3 +27,4 @@ router.use('/places', placesRoutes);
 router.use('/push-tokens', pushTokenRoutes);
 router.use('/invitations', invitationRoutes);
 router.use('/entry-passes', entryRoutes);
+router.use('/payments', paymentRoutes);

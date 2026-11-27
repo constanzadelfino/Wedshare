@@ -54,6 +54,9 @@ export function LandingHeader() {
           >
             Funciones
           </a>
+          <a href="#precios" style={{ color: '#2E2418', textDecoration: 'none', fontSize: '15px', fontWeight: '600' }}>
+            Precios
+          </a>
           <a href="#faq" style={{ color: '#2E2418', textDecoration: 'none', fontSize: '15px', fontWeight: '600' }}>
             Preguntas
           </a>

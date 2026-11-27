@@ -34,6 +34,11 @@ export function PrivacyPage() {
             <strong>Avisos al celular, si los activás:</strong> un código que identifica tu celular para mandarte
             avisos cuando un grupo responde. Se borra al cerrar sesión o al apagar los avisos desde Perfil.
           </li>
+          <li>
+            <strong>Tu paquete:</strong> qué paquete pagaste, el monto, la fecha y el número de operación de
+            Mercado Pago. Los datos de tu tarjeta o tu cuenta los carga Mercado Pago en su propia página:
+            nosotros no los recibimos.
+          </li>
         </ul>
       </LegalSection>
 
@@ -89,6 +94,10 @@ export function PrivacyPage() {
           <li>
             <strong>Expo:</strong> entrega los avisos al celular de los novios, junto con Apple o Google. Recibe el
             texto del aviso, que puede incluir el nombre del grupo que respondió.
+          </li>
+          <li>
+            <strong>Mercado Pago:</strong> cobra los paquetes. Los novios pagan en la página de Mercado Pago, que
+            nos confirma el pago y su monto.
           </li>
           <li>
             <strong>Spotify:</strong> si los novios suman su playlist, la invitación muestra el reproductor de
