@@ -50,6 +50,7 @@ function toEventData(event: Event): EventData {
     storyPhotoUrl: storage && event.storyPhoto ? publicPhotoUrl(storage, event.storyPhoto) : null,
     albumPhotoUrls: storage ? event.albumPhotos.map((path) => publicPhotoUrl(storage, path)) : [],
     closingPhrase: event.closingPhrase,
+    homePhotoUrl: storage && event.homePhoto ? publicPhotoUrl(storage, event.homePhoto) : null,
     template: event.template,
     plan: event.plan,
   };
@@ -234,6 +235,29 @@ export async function removeStoryPhoto(ownerId: string, id: string) {
   }
   const updated = await prisma.event.update({ where: { id: event.id }, data: { storyPhoto: null } });
   await deleteStoredPhotos(event.storyPhoto ? [event.storyPhoto] : []);
+  return toEventData(updated);
+}
+
+// Pone (o reemplaza) la foto del Inicio de la app. Devuelve null si el evento no es del usuario.
+export async function setHomePhoto(ownerId: string, id: string, file: Buffer, mimeType: string) {
+  const event = await prisma.event.findFirst({ where: { id, ownerId } });
+  if (!event) {
+    return null;
+  }
+  const path = await storePhoto(event.id, file, mimeType, 'home/');
+  const updated = await prisma.event.update({ where: { id: event.id }, data: { homePhoto: path } });
+  await deleteStoredPhotos(event.homePhoto ? [event.homePhoto] : []);
+  return toEventData(updated);
+}
+
+// Vuelve a la foto del Inicio por defecto. Devuelve null si el evento no es del usuario.
+export async function removeHomePhoto(ownerId: string, id: string) {
+  const event = await prisma.event.findFirst({ where: { id, ownerId } });
+  if (!event) {
+    return null;
+  }
+  const updated = await prisma.event.update({ where: { id: event.id }, data: { homePhoto: null } });
+  await deleteStoredPhotos(event.homePhoto ? [event.homePhoto] : []);
   return toEventData(updated);
 }
 

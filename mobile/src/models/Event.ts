@@ -41,6 +41,8 @@ export type Event = {
   storyPhotoUrl: string | null;
   albumPhotoUrls: string[];
   closingPhrase: string | null;
+  // Foto del Inicio que eligieron los novios; null para usar la que viene por defecto.
+  homePhotoUrl: string | null;
   // Plantilla de la invitación.
   template: TemplateId;
   // Paquete pagado. Mientras es null, los links de los invitados no se abren.
@@ -56,7 +58,7 @@ export type NewEvent = Pick<
 // Lo que se puede cambiar desde Personalizar. Las fotos se suben aparte y Google Calendar
 // se conecta con calendarService.
 export type EventChanges = Partial<
-  Omit<Event, 'id' | 'coverPhotoUrls' | 'storyPhotoUrl' | 'albumPhotoUrls' | 'calendarStatus' | 'calendarEmail' | 'plan'>
+  Omit<Event, 'id' | 'coverPhotoUrls' | 'storyPhotoUrl' | 'albumPhotoUrls' | 'homePhotoUrl' | 'calendarStatus' | 'calendarEmail' | 'plan'>
 >;
 
 export const MAX_COVER_PHOTOS = 3;

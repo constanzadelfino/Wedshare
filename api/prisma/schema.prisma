@@ -58,6 +58,9 @@ model Event {
   albumPhotos   String[] @default([]) @map("album_photos")
   closingPhrase String?  @map("closing_phrase")
 
+  // Foto de portada del Inicio de la app (solo la ven los novios). Null: la foto por defecto.
+  homePhoto String? @map("home_photo")
+
   // Plantilla de la invitación que eligieron los novios (colores, fuentes, portada y adornos).
   template InvitationTemplate @default(dorado)
 

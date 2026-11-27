@@ -28,5 +28,7 @@ eventRoutes.post('/:id/cover-photos', photoUpload.single('photo'), eventControll
 eventRoutes.delete('/:id/cover-photos/:index', eventController.removeCoverPhoto);
 eventRoutes.post('/:id/story-photo', photoUpload.single('photo'), eventController.setStoryPhoto);
 eventRoutes.delete('/:id/story-photo', eventController.removeStoryPhoto);
+eventRoutes.post('/:id/home-photo', photoUpload.single('photo'), eventController.setHomePhoto);
+eventRoutes.delete('/:id/home-photo', eventController.removeHomePhoto);
 eventRoutes.post('/:id/album-photos', photoUpload.single('photo'), eventController.addAlbumPhoto);
 eventRoutes.delete('/:id/album-photos/:index', eventController.removeAlbumPhoto);

@@ -44,6 +44,8 @@ export type EventData = {
   storyPhotoUrl: string | null;
   albumPhotoUrls: string[];
   closingPhrase: string | null;
+  // Foto del Inicio de la app; null si usan la que viene por defecto.
+  homePhotoUrl: string | null;
   // Plantilla de la invitación.
   template: TemplateId;
   // Paquete pagado; null mientras no lo eligieron (los links no se abren).
@@ -54,7 +56,13 @@ export type EventData = {
 // Google Calendar se conecta y desconecta en /calendar/connection.
 export type EventInput = Omit<
   EventData,
-  'id' | 'coverPhotoUrls' | 'storyPhotoUrl' | 'albumPhotoUrls' | 'calendarStatus' | 'calendarEmail'
+  | 'id'
+  | 'coverPhotoUrls'
+  | 'storyPhotoUrl'
+  | 'albumPhotoUrls'
+  | 'homePhotoUrl'
+  | 'calendarStatus'
+  | 'calendarEmail'
 >;
 
 export const MAX_COVER_PHOTOS = 3;

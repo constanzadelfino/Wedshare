@@ -190,6 +190,31 @@ export async function setStoryPhoto(req: Request<IdParams>, res: Response) {
   );
 }
 
+// POST /events/:id/home-photo (formulario con el archivo en el campo "photo")
+export async function setHomePhoto(req: Request<IdParams>, res: Response) {
+  if (!req.file) {
+    res.status(400).json({ error: 'Elegí una foto para subir.' });
+    return;
+  }
+  const file = req.file;
+  if (!isUuid(req.params.id)) {
+    res.status(404).json(NOT_FOUND);
+    return;
+  }
+  await respondWithPhotoChange(res, () =>
+    eventService.setHomePhoto(res.locals.userId, req.params.id, file.buffer, file.mimetype),
+  );
+}
+
+// DELETE /events/:id/home-photo
+export async function removeHomePhoto(req: Request<IdParams>, res: Response) {
+  if (!isUuid(req.params.id)) {
+    res.status(404).json(NOT_FOUND);
+    return;
+  }
+  await respondWithPhotoChange(res, () => eventService.removeHomePhoto(res.locals.userId, req.params.id));
+}
+
 // DELETE /events/:id/story-photo
 export async function removeStoryPhoto(req: Request<IdParams>, res: Response) {
   if (!isUuid(req.params.id)) {

@@ -4,7 +4,8 @@ import { useCallback, useState } from 'react';
 import { Event } from '../models/Event';
 import { GuestGroup } from '../models/Guest';
 import { ApiError } from '../services/apiClient';
-import { listEvents } from '../services/eventService';
+import { listEvents, removeHomePhoto, uploadHomePhoto } from '../services/eventService';
+import { pickHomePhoto } from '../services/photoPicker';
 import { listGuestGroups } from '../services/guestService';
 import { daysUntil } from '../utils/date';
 
@@ -36,6 +37,9 @@ export function useHome() {
   const [counts, setCounts] = useState<GuestCounts>();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>();
+  // Mientras se sube o se quita la foto del Inicio.
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [photoError, setPhotoError] = useState<string>();
 
   useFocusEffect(
     useCallback(() => {
@@ -74,8 +78,40 @@ export function useHome() {
     }, []),
   );
 
+  async function runPhotoChange(change: (id: string) => Promise<Event>, fallback: string) {
+    if (!event) {
+      return;
+    }
+    setPhotoError(undefined);
+    setPhotoBusy(true);
+    try {
+      setEvent(await change(event.id));
+    } catch (reason) {
+      setPhotoError(reason instanceof ApiError ? reason.message : fallback);
+    } finally {
+      setPhotoBusy(false);
+    }
+  }
+
+  // Abre la galería y pone la foto elegida arriba del Inicio.
+  async function changeHomePhoto() {
+    const uri = await pickHomePhoto().catch(() => null);
+    if (uri) {
+      await runPhotoChange((id) => uploadHomePhoto(id, uri), 'No pudimos subir la foto. Probá con otra.');
+    }
+  }
+
+  // Vuelve a la foto que viene por defecto.
+  function resetHomePhoto() {
+    return runPhotoChange(removeHomePhoto, 'No pudimos quitar la foto. Intentá de nuevo.');
+  }
+
   return {
     event,
+    photoBusy,
+    photoError,
+    changeHomePhoto,
+    resetHomePhoto,
     counts,
     daysLeft: event ? daysUntil(event.date) : null,
     loading,

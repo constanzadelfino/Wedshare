@@ -37,6 +37,11 @@ export function pickStoryPhoto() {
   return pickPhoto([4, 5]);
 }
 
+// Foto del Inicio de la app, apaisada (4:3) para la franja de arriba.
+export function pickHomePhoto() {
+  return pickPhoto([4, 3]);
+}
+
 // Foto del álbum, sin recortar: la grilla de la invitación la acomoda.
 export function pickAlbumPhoto() {
   return pickPhoto(null);

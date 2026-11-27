@@ -55,6 +55,16 @@ export function removeStoryPhoto(id: string) {
   return apiRequest<Event>('DELETE', `/events/${id}/story-photo`);
 }
 
+// Pone (o reemplaza) la foto del Inicio de la app.
+export function uploadHomePhoto(id: string, fileUri: string) {
+  return apiRequest<Event>('POST', `/events/${id}/home-photo`, photoForm(fileUri));
+}
+
+// Vuelve a la foto del Inicio por defecto.
+export function removeHomePhoto(id: string) {
+  return apiRequest<Event>('DELETE', `/events/${id}/home-photo`);
+}
+
 // Suma una foto al final del álbum.
 export function uploadAlbumPhoto(id: string, fileUri: string) {
   return apiRequest<Event>('POST', `/events/${id}/album-photos`, photoForm(fileUri));

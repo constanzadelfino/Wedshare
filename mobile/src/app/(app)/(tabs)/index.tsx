@@ -1,7 +1,7 @@
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ReactNode, useCallback, useState } from 'react';
-import { ActivityIndicator, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
@@ -70,7 +70,12 @@ export default function InicioScreen() {
           <Hero
             title={home.event.coupleNames ?? home.event.name}
             subtitle={`${isoDateToLongDisplay(home.event.date)} · ${home.event.venue}`}
+            photoUrl={home.event.homePhotoUrl}
+            busy={home.photoBusy}
+            onChangePhoto={home.changeHomePhoto}
+            onResetPhoto={home.resetHomePhoto}
           />
+          <FormError message={home.photoError} />
           {home.daysLeft !== null && home.daysLeft >= 0 ? <Countdown days={home.daysLeft} /> : null}
           {home.counts ? <Counts counts={home.counts} /> : null}
 
@@ -156,12 +161,45 @@ function Header({ title, subtitle }: { title: string; subtitle?: string }) {
 
 // Foto ancha arriba de todo con los nombres, la fecha y el lugar encima. Una sombra color
 // cacao abajo hace que el texto se lea, y otra suave arriba, la hora y la batería.
-function Hero({ title, subtitle }: { title: string; subtitle: string }) {
+// Con la camarita de la esquina los novios ponen una foto suya; si ya pusieron una, también
+// pueden volver a la que viene por defecto.
+function Hero({
+  title,
+  subtitle,
+  photoUrl,
+  busy,
+  onChangePhoto,
+  onResetPhoto,
+}: {
+  title: string;
+  subtitle: string;
+  photoUrl: string | null;
+  busy: boolean;
+  onChangePhoto: () => void;
+  onResetPhoto: () => void;
+}) {
   const insets = useSafeAreaInsets();
+
+  function openPhotoMenu() {
+    if (!photoUrl) {
+      onChangePhoto();
+      return;
+    }
+    Alert.alert('Foto del Inicio', undefined, [
+      { text: 'Elegir de la galería', onPress: onChangePhoto },
+      { text: 'Volver a la foto original', onPress: onResetPhoto },
+      { text: 'Cancelar', style: 'cancel' },
+    ]);
+  }
 
   return (
     <View style={[styles.hero, { height: 270 + insets.top }]}>
-      <Image source={HOME_PHOTO} style={styles.heroPhoto} resizeMode="cover" accessibilityIgnoresInvertColors />
+      <Image
+        source={photoUrl ? { uri: photoUrl } : HOME_PHOTO}
+        style={styles.heroPhoto}
+        resizeMode="cover"
+        accessibilityIgnoresInvertColors
+      />
       <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
         <Defs>
           <LinearGradient id="heroShade" x1="0" y1="0" x2="0" y2="1">
@@ -180,6 +218,23 @@ function Hero({ title, subtitle }: { title: string; subtitle: string }) {
         </Text>
         <Text style={[styles.subtitle, styles.heroSubtitle]}>{subtitle}</Text>
       </View>
+      <Pressable
+        onPress={openPhotoMenu}
+        disabled={busy}
+        accessibilityRole="button"
+        accessibilityLabel="Cambiar la foto del Inicio"
+        accessibilityState={{ busy }}
+        style={({ pressed }) => [styles.photoButton, { top: insets.top + 8 }, pressed && styles.pressed]}
+      >
+        {busy ? (
+          <ActivityIndicator color={colors.card} />
+        ) : (
+          <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={colors.card} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+            <Path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <Circle cx={12} cy={13} r={3} />
+          </Svg>
+        )}
+      </Pressable>
     </View>
   );
 }
@@ -327,6 +382,16 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     width: '100%',
     height: '100%',
+  },
+  photoButton: {
+    position: 'absolute',
+    right: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(42, 31, 20, 0.55)',
   },
   heroTexts: {
     gap: 4,

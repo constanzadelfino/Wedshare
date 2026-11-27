@@ -27,7 +27,12 @@ export async function deleteAccount(ownerId: string) {
 
   const event = await prisma.event.findUnique({ where: { ownerId } });
   if (event) {
-    const photos = [...event.coverPhotos, ...event.albumPhotos, ...(event.storyPhoto ? [event.storyPhoto] : [])];
+    const photos = [
+      ...event.coverPhotos,
+      ...event.albumPhotos,
+      ...(event.storyPhoto ? [event.storyPhoto] : []),
+      ...(event.homePhoto ? [event.homePhoto] : []),
+    ];
     if (photos.length > 0) {
       // Si no se pueden borrar las fotos se sigue igual: sin el casamiento nadie llega a ellas.
       const { error } = await supabase.storage.from(COVER_PHOTOS_BUCKET).remove(photos);
