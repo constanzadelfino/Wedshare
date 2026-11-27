@@ -43,8 +43,11 @@ export default function InvitacionListaScreen() {
         Tu invitación está lista
       </Text>
       <Text style={[text.body, styles.center]}>
-        Mirá cómo la ven tus invitados. Después sumá fotos, su historia y los regalos desde la pestaña
-        Invitación, y cargá a tus invitados para mandarles el link.
+        Mirá cómo la ven tus invitados. Cuando quieras, desde la pestaña Invitación le sumás fotos, el
+        dress code, la playlist, la historia de ustedes y la lista de regalos.
+      </Text>
+      <Text style={[text.body, styles.center]}>
+        Cuando esté como la querés, cargá a tus invitados y elegí un paquete para mandarles el link.
       </Text>
     </Screen>
   );
