@@ -43,7 +43,7 @@ export async function create(req: Request, res: Response) {
 }
 
 // Si se pasa del máximo del paquete, responde 402 con code "plan_limit" para que la app
-// ofrezca pasar a Gran fiesta.
+// ofrezca pasar a Diamond.
 async function withLimit(res: Response, action: () => Promise<void>) {
   try {
     await action();

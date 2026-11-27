@@ -63,8 +63,8 @@ export default function PaquetesScreen() {
         <>
           <Text style={text.body}>
             {current
-              ? `Tenés ${currentName}. Si necesitás más lugar, pasá a Gran fiesta pagando la diferencia.`
-              : `Con el gratis todo funciona hasta ${plans.info?.freeMaxGuests ?? 30} personas. Si vas a invitar a más, elegí Fiesta o Gran fiesta: se pagan una sola vez.`}
+              ? `Tenés ${currentName}. Si necesitás más lugar, pasá a Diamond pagando la diferencia.`
+              : `Con el gratis todo funciona hasta ${plans.info?.freeMaxGuests ?? 30} personas. Si vas a invitar a más, elegí Gold o Diamond: se pagan una sola vez.`}
           </Text>
 
           <View style={styles.list} accessibilityRole="radiogroup">
@@ -92,7 +92,7 @@ export default function PaquetesScreen() {
             {plans.info?.guestCount === 1 ? 'persona cargada' : 'personas cargadas'}.
           </Text>
           {plans.tooManyGuests ? (
-            <FormError message="Tenés más personas que las que entran en este paquete. Elegí Gran fiesta." />
+            <FormError message="Tenés más personas que las que entran en este paquete. Elegí Diamond." />
           ) : null}
         </>
       )}

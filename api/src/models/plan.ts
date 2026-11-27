@@ -14,8 +14,8 @@ export type PlanInfo = {
 };
 
 export const PLANS: Record<PlanId, PlanInfo> = {
-  basic: { id: 'basic', name: 'Fiesta', price: 45000, maxGuests: 150 },
-  plus: { id: 'plus', name: 'Gran fiesta', price: 65000, maxGuests: null },
+  basic: { id: 'basic', name: 'Gold', price: 45000, maxGuests: 150 },
+  plus: { id: 'plus', name: 'Diamond', price: 65000, maxGuests: null },
 };
 
 // Sin pagar tienen el gratis: todo funciona, links incluidos, hasta esta cantidad de personas.
@@ -31,7 +31,7 @@ export function isPlanId(value: unknown): value is PlanId {
 }
 
 // Lo que hay que pagar para pasar de un paquete a otro. Null si no se puede
-// (ya lo tienen, o es bajar de Gran fiesta a Fiesta).
+// (ya lo tienen, o es bajar de Diamond a Gold).
 export function priceToReach(current: PlanId | null, target: PlanId): number | null {
   if (current === null) {
     return PLANS[target].price;
@@ -53,5 +53,5 @@ export type PlansData = {
 
 export const PLAN_LIMIT_ERROR = (plan: PlanId | null, max: number) =>
   plan
-    ? `Tu paquete es para hasta ${max} personas. Para sumar más, pasá a Gran fiesta.`
+    ? `Tu paquete es para hasta ${max} personas. Para sumar más, pasá a Diamond.`
     : `Con el gratis podés invitar hasta ${max} personas. Para sumar más, elegí un paquete.`;
