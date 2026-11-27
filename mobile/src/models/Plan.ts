@@ -29,7 +29,7 @@ export const FREE_MAX_GUESTS = 30;
 
 // Nombre del paquete que tienen, para mostrarlo en la app. Sin pagar tienen el gratis.
 export function planName(plan: PlanId | null) {
-  return plan === 'plus' ? 'Wedshare Plus' : plan === 'basic' ? 'Wedshare' : 'Gratis';
+  return plan === 'plus' ? 'Gran fiesta' : plan === 'basic' ? 'Fiesta' : 'Gratis';
 }
 
 // "$45.000"

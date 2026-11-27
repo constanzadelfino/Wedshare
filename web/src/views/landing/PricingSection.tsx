@@ -2,8 +2,8 @@
 // coincidir con api/src/models/plan.ts.
 const PLANS = [
   { name: 'Gratis', price: '$0', limit: 'Hasta 30 personas' },
-  { name: 'Wedshare', price: '$45.000', limit: 'Hasta 150 personas' },
-  { name: 'Wedshare Plus', price: '$65.000', limit: 'Sin límite de personas' },
+  { name: 'Fiesta', price: '$45.000', limit: 'Hasta 150 personas' },
+  { name: 'Gran fiesta', price: '$65.000', limit: 'Sin límite de personas' },
 ];
 
 const card = {

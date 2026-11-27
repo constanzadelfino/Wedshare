@@ -87,7 +87,7 @@ export async function createCheckout(eventId: string, target: PlanId) {
   const guestCount = await countGuests(eventId);
   if (max !== null && guestCount > max) {
     throw new PaymentError(
-      `Tenés ${guestCount} personas cargadas y este paquete es para hasta ${max}. Elegí Wedshare Plus.`,
+      `Tenés ${guestCount} personas cargadas y este paquete es para hasta ${max}. Elegí Gran fiesta.`,
       409,
     );
   }
@@ -152,7 +152,7 @@ async function applyPayment(payment: MpPayment) {
         mpPaymentId,
       },
     });
-    // Nunca se baja de Plus a Wedshare.
+    // Nunca se baja de Gran fiesta a Fiesta.
     if (event.plan !== 'plus') {
       await tx.event.update({ where: { id: ref.eventId }, data: { plan: ref.plan, paidAt: new Date() } });
     }

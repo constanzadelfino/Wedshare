@@ -61,7 +61,7 @@ export function TermsPage() {
         </p>
         <p>
           Wedshare es gratis para casamientos de hasta 30 personas. Para invitar a más, los novios pagan una
-          sola vez un paquete (Wedshare, hasta 150 personas, o Wedshare Plus, sin límite) con Mercado Pago.
+          sola vez un paquete (Fiesta, hasta 150 personas, o Gran fiesta, sin límite) con Mercado Pago.
           El pago es por casamiento y no se renueva.
         </p>
         <p>
