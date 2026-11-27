@@ -21,6 +21,11 @@ export type PlansInfo = {
   plans: Plan[];
 };
 
+// Nombre del paquete que tienen, para mostrarlo en la app. Sin pagar tienen el gratis.
+export function planName(plan: PlanId | null) {
+  return plan === 'plus' ? 'Wedshare Plus' : plan === 'basic' ? 'Wedshare' : 'Gratis';
+}
+
 // "$35.000"
 export function formatPesos(amount: number) {
   return `$${amount.toLocaleString('es-AR')}`;

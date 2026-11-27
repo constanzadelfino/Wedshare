@@ -10,7 +10,7 @@ import { formatPesos, Plan, planLimitText } from '../../models/Plan';
 import { colors } from '../../theme/colors';
 import { fonts, radius, text } from '../../theme/typography';
 
-// Paquetes: se abre desde la pestaña Invitación o al compartir el primer link.
+// Paquetes: se abre desde Perfil, desde el aviso de Invitados o al compartir el primer link.
 // Pantalla sin diseño propio: sigue el estilo de las demás pantallas de la app.
 export default function PaquetesScreen() {
   const plans = usePlans();
@@ -26,17 +26,23 @@ export default function PaquetesScreen() {
         plans.loading || plans.loadError || plans.justPaid || allDone ? null : (
           <View style={styles.footer}>
             <FormError message={plans.payError} />
-            <Button
-              title={
-                plans.selectedPlan?.priceToPay
-                  ? `Pagar ${formatPesos(plans.selectedPlan.priceToPay)}`
-                  : 'Pagar'
-              }
-              loading={plans.paying}
-              disabled={!plans.canPay}
-              onPress={plans.handlePay}
-            />
-            <Text style={styles.footnote}>El pago se hace con Mercado Pago.</Text>
+            {plans.selected === 'free' ? (
+              <Button title="Seguir con el gratis" onPress={() => router.back()} />
+            ) : (
+              <>
+                <Button
+                  title={
+                    plans.selectedPlan?.priceToPay
+                      ? `Pagar ${formatPesos(plans.selectedPlan.priceToPay)}`
+                      : 'Pagar'
+                  }
+                  loading={plans.paying}
+                  disabled={!plans.canPay}
+                  onPress={plans.handlePay}
+                />
+                <Text style={[styles.footnote, styles.center]}>El pago se hace con Mercado Pago.</Text>
+              </>
+            )}
           </View>
         )
       }
@@ -58,10 +64,13 @@ export default function PaquetesScreen() {
           <Text style={text.body}>
             {current
               ? `Tenés ${currentName}. Si necesitás más lugar, pasá a Wedshare Plus pagando la diferencia.`
-              : 'Armar la invitación es gratis. Para enviar los links a tus invitados, elegí un paquete. Se paga una sola vez.'}
+              : 'Con el gratis armás toda la invitación y la ves en la vista previa. Para que tus invitados puedan abrir sus links, elegí Wedshare o Wedshare Plus: se pagan una sola vez.'}
           </Text>
 
           <View style={styles.list} accessibilityRole="radiogroup">
+            {current ? null : (
+              <FreeOption selected={plans.selected === 'free'} onSelect={() => plans.setSelected('free')} />
+            )}
             {plans.info?.plans.map((plan) => (
               <PlanOption
                 key={plan.id}
@@ -74,7 +83,7 @@ export default function PaquetesScreen() {
           </View>
 
           <Text style={styles.footnote}>
-            Los dos incluyen las plantillas, la confirmación por familia, regalos, playlist, historia y
+            Wedshare y Wedshare Plus incluyen las plantillas, la confirmación por familia, regalos, playlist, historia y
             álbum, el QR de ingreso y los avisos al celular. Tenés {plans.info?.guestCount ?? 0}{' '}
             {plans.info?.guestCount === 1 ? 'persona cargada' : 'personas cargadas'}.
           </Text>
@@ -84,6 +93,30 @@ export default function PaquetesScreen() {
         </>
       )}
     </Screen>
+  );
+}
+
+// El gratis: es el que tienen mientras no pagaron. Elegirlo deja todo como está.
+function FreeOption({ selected, onSelect }: { selected: boolean; onSelect: () => void }) {
+  return (
+    <Pressable
+      onPress={onSelect}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: selected }}
+      style={[styles.option, selected && styles.optionSelected]}
+    >
+      <View style={[styles.radio, selected && styles.radioSelected]}>
+        {selected ? <View style={styles.radioDot} /> : null}
+      </View>
+      <View style={styles.optionTexts}>
+        <Text style={styles.optionName}>Gratis</Text>
+        <Text style={styles.optionDetail}>Armás todo y lo ves en la vista previa. Los links no se abren.</Text>
+        <Text style={styles.current}>Tu paquete</Text>
+      </View>
+      <View style={styles.prices}>
+        <Text style={styles.price}>$0</Text>
+      </View>
+    </Pressable>
   );
 }
 
@@ -207,6 +240,10 @@ const styles = StyleSheet.create({
     fontSize: 22,
   },
   footer: {
+    width: '100%',
     gap: 10,
+  },
+  center: {
+    textAlign: 'center',
   },
 });

@@ -8,12 +8,16 @@ function errorMessage(error: unknown, fallback: string) {
   return error instanceof ApiError ? error.message : fallback;
 }
 
+// Lo que se puede elegir en la pantalla: un paquete pago, o seguir con el gratis mientras
+// no pagaron.
+export type PlanChoice = PlanId | 'free';
+
 // Lógica de la pantalla de paquetes: cargarlos, elegir uno y pagarlo con Mercado Pago.
 export function usePlans() {
   const [info, setInfo] = useState<PlansInfo | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string>();
-  const [selected, setSelected] = useState<PlanId>('basic');
+  const [selected, setSelected] = useState<PlanChoice>('free');
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string>();
   // Se muestra cuando el pago queda aprobado mientras la pantalla está abierta.
@@ -30,7 +34,7 @@ export function usePlans() {
   }, []);
 
   async function handlePay() {
-    if (!info) {
+    if (!info || selected === 'free') {
       return;
     }
     setPayError(undefined);
@@ -72,7 +76,11 @@ export function usePlans() {
   };
 }
 
-// Preselecciona el primer paquete que se puede elegir.
-function firstAvailable(info: PlansInfo): PlanId {
-  return info.plans.find((plan) => plan.priceToPay !== null)?.id ?? info.current ?? 'basic';
+// Sin pagar viene elegido el gratis, que es el que tienen. Con un paquete, el primero que
+// todavía se puede elegir (pasar a Plus).
+function firstAvailable(info: PlansInfo): PlanChoice {
+  if (info.current === null) {
+    return 'free';
+  }
+  return info.plans.find((plan) => plan.priceToPay !== null)?.id ?? info.current;
 }

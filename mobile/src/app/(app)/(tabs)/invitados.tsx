@@ -10,6 +10,7 @@ import { GuestGroupCard } from '../../../components/GuestGroupCard';
 import { Screen } from '../../../components/Screen';
 import { SearchField } from '../../../components/SearchField';
 import { GuestFilter, useGuests } from '../../../controllers/useGuests';
+import { useMyEvent } from '../../../controllers/useMyEvent';
 import { isSingleGuest } from '../../../models/Guest';
 import { colors } from '../../../theme/colors';
 import { fonts, text } from '../../../theme/typography';
@@ -23,6 +24,9 @@ const FILTERS: { value: GuestFilter; label: string }[] = [
 
 export default function InvitadosScreen() {
   const guests = useGuests();
+  // Sin paquete los links no se abren: se avisa acá, que es desde donde se envían.
+  const { event } = useMyEvent();
+  const needsPlan = !!event && event.plan === null;
   const isEmpty = !guests.loading && !guests.error && !guests.noEvent && guests.groups.length === 0;
 
   return (
@@ -97,6 +101,7 @@ export default function InvitadosScreen() {
         </View>
       ) : (
         <>
+          {needsPlan ? <PlanNotice /> : null}
           <SearchField
             value={guests.search}
             onChangeText={guests.setSearch}
@@ -130,7 +135,44 @@ export default function InvitadosScreen() {
   );
 }
 
+function PlanNotice() {
+  return (
+    <Pressable
+      onPress={() => router.push('/paquetes')}
+      accessibilityRole="button"
+      accessibilityHint="Abre los paquetes"
+      style={({ pressed }) => [styles.notice, pressed && styles.pressed]}
+    >
+      <Text style={styles.noticeText}>Para enviar los links a tus invitados, elegí un paquete.</Text>
+      <View style={styles.noticeLink}>
+        <Text style={text.link}>Ver paquetes</Text>
+        <Svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke={colors.accentText} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+          <Path d="M9 6l6 6-6 6" />
+        </Svg>
+      </View>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  notice: {
+    gap: 6,
+    padding: 16,
+    backgroundColor: colors.card,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 16,
+  },
+  noticeText: {
+    ...text.body,
+    color: colors.text,
+  },
+  noticeLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minHeight: 24,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

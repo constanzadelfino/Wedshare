@@ -11,8 +11,10 @@ import { Screen } from '../../../components/Screen';
 import { ToggleRow } from '../../../components/ToggleRow';
 import { useAuth } from '../../../context/AuthContext';
 import { useContact } from '../../../controllers/useContact';
+import { useMyEvent } from '../../../controllers/useMyEvent';
 import { useNotificationsSetting } from '../../../controllers/useNotifications';
 import { useSignOut } from '../../../controllers/useSignOut';
+import { planName } from '../../../models/Plan';
 import { colors } from '../../../theme/colors';
 import { fonts, text } from '../../../theme/typography';
 
@@ -23,6 +25,7 @@ export default function PerfilScreen() {
   const signOut = useSignOut();
   const contact = useContact();
   const notifications = useNotificationsSetting();
+  const { event } = useMyEvent();
   const initial = (user?.name?.trim() || user?.email || '?').charAt(0).toUpperCase();
 
   return (
@@ -58,6 +61,21 @@ export default function PerfilScreen() {
             </Svg>
           }
         />
+        {event ? (
+          <Row
+            title="Paquete"
+            value={planName(event.plan)}
+            onPress={() => router.push('/paquetes')}
+            icon={
+              <Svg {...quickActionIconProps}>
+                <Path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                <Path d="M12 22V12" />
+                <Path d="M3.29 7 12 12l8.71-5" />
+                <Path d="m7.5 4.27 9 5.15" />
+              </Svg>
+            }
+          />
+        ) : null}
         {user?.hasPassword ? (
           <Row
             title="Cambiar contraseña"
