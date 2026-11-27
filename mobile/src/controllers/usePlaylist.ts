@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 
 import { Event } from '../models/Event';
 import { ApiError } from '../services/apiClient';
@@ -25,7 +25,7 @@ export function usePlaylist() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   // La portada que se ve en pantalla: se guarda como imagen.
-  const coverRef = useRef<View>(null);
+  const coverRef = useRef<ViewInstance>(null);
   const [savingCover, setSavingCover] = useState(false);
   const [coverMessage, setCoverMessage] = useState<string>();
 

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useRef } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, type TextInputInstance, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { FormError } from '../../components/FormError';
@@ -15,7 +15,7 @@ import { text } from '../../theme/typography';
 // el código que llega por mail junto con la contraseña nueva.
 export default function RecuperarContrasenaScreen() {
   const recover = useRecoverPassword();
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   return (
     <Screen topSpacing={56} gap={24}>

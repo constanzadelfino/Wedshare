@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, type TextInputInstance, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { FooterLink } from '../../components/FooterLink';
@@ -27,8 +27,8 @@ export default function RegistroScreen() {
     handleSignUp,
   } = useSignUp();
   const { googleError, googleLoading, handleGoogle } = useGoogleSignIn();
-  const emailRef = useRef<TextInput>(null);
-  const passwordRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInputInstance>(null);
+  const passwordRef = useRef<TextInputInstance>(null);
 
   return (
     <Screen

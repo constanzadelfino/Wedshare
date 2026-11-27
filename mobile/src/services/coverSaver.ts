@@ -1,6 +1,6 @@
 import { Asset, requestPermissionsAsync } from 'expo-media-library';
 import { RefObject } from 'react';
-import { View } from 'react-native';
+import type { ViewInstance } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
 // Tamaño de la imagen guardada. Spotify recomienda portadas cuadradas de al menos 300 × 300.
@@ -8,7 +8,7 @@ const COVER_SIZE = 1200;
 
 // Convierte la portada que se ve en pantalla en una imagen y la guarda en las fotos del celular.
 // Devuelve false si no dieron permiso para guardar.
-export async function saveCoverToPhotos(viewRef: RefObject<View | null>) {
+export async function saveCoverToPhotos(viewRef: RefObject<ViewInstance | null>) {
   const permission = await requestPermissionsAsync(true);
   if (!permission.granted) {
     return false;

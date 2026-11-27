@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useRef } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, type TextInputInstance, View } from 'react-native';
 
 import { Button } from '../../components/Button';
 import { FormError } from '../../components/FormError';
@@ -15,7 +15,7 @@ import { text } from '../../theme/typography';
 // Solo para cuentas con email: con Google no hay contraseña de Wedshare.
 export default function CambiarContrasenaScreen() {
   const form = useChangePassword();
-  const nextRef = useRef<TextInput>(null);
+  const nextRef = useRef<TextInputInstance>(null);
 
   return (
     <Screen topSpacing={56} gap={24}>
