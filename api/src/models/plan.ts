@@ -14,8 +14,8 @@ export type PlanInfo = {
 };
 
 export const PLANS: Record<PlanId, PlanInfo> = {
-  basic: { id: 'basic', name: 'Wedshare', price: 35000, maxGuests: 150 },
-  plus: { id: 'plus', name: 'Wedshare Plus', price: 55000, maxGuests: null },
+  basic: { id: 'basic', name: 'Wedshare', price: 45000, maxGuests: 150 },
+  plus: { id: 'plus', name: 'Wedshare Plus', price: 65000, maxGuests: null },
 };
 
 // Sin pagar tienen el gratis: todo funciona, links incluidos, hasta esta cantidad de personas.

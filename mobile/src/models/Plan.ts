@@ -32,7 +32,7 @@ export function planName(plan: PlanId | null) {
   return plan === 'plus' ? 'Wedshare Plus' : plan === 'basic' ? 'Wedshare' : 'Gratis';
 }
 
-// "$35.000"
+// "$45.000"
 export function formatPesos(amount: number) {
   return `$${amount.toLocaleString('es-AR')}`;
 }
