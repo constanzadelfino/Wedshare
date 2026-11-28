@@ -42,7 +42,7 @@ async function main() {
       name: 'Ana y Bruno',
       coupleNames: 'Ana y Bruno',
       date: day('2027-03-20'),
-      venue: 'Salón de ejemplo',
+      venue: 'Palacio Sans Souci',
       playlistEnabled: false,
       giftsEnabled: true,
       // El ejemplo de la landing tiene que abrirse siempre.
@@ -56,9 +56,9 @@ async function main() {
       storyText:
         'Nos conocimos en la facultad, en una clase a la que ninguno de los dos quería ir. Desde ese día no dejamos de elegirnos.',
       closingPhrase: 'Te esperamos para celebrar juntos.',
-      giftAlias: 'ana.bruno.ejemplo',
-      giftHolder: 'Ana Ejemplo',
-      giftBank: 'Banco de ejemplo',
+      giftAlias: 'ana.bruno.wedshare',
+      giftHolder: 'Ana Fernández',
+      giftBank: 'Banco Nación',
       giftMailbox: true,
       // Mismo formato que los demás links (22 caracteres).
       previewToken: 'ejemplo-ana-y-bruno-01',
@@ -68,15 +68,21 @@ async function main() {
             kind: 'ceremony',
             date: day('2027-03-20'),
             time: '17:30',
-            venueName: 'Capilla de ejemplo',
-            address: 'Dirección de ejemplo 123',
+            venueName: 'Catedral de San Isidro',
+            address: 'Av. del Libertador 16200, B1642 San Isidro, Provincia de Buenos Aires',
+            placeId: 'ChIJ4bmrJzOwvJURRsgiXV9QjkE',
+            latitude: -34.4671456,
+            longitude: -58.5091162,
           },
           {
             kind: 'party',
             date: day('2027-03-20'),
             time: '20:30',
-            venueName: 'Salón de ejemplo',
-            address: 'Dirección de ejemplo 456',
+            venueName: 'Palacio Sans Souci',
+            address: 'Paz 705, B1644 Victoria, Provincia de Buenos Aires',
+            placeId: 'ChIJx4OBdu2vvJURnGk1wbuFL8k',
+            latitude: -34.445773,
+            longitude: -58.5426716,
           },
         ],
       },
@@ -84,7 +90,7 @@ async function main() {
         create: [
           { name: 'Luna de miel', type: 'honeymoon', method: 'transfer' },
           { name: 'Cena para dos', type: 'experience', method: 'transfer', price: 80000 },
-          // Links de ejemplo: llevan a la página de Mercado Pago, no a un pago real.
+          // Llevan a la página de Mercado Pago, no a un pago real.
           { name: 'Escapada de fin de semana', type: 'experience', method: 'payment', price: 150000, url: 'https://www.mercadopago.com.ar/' },
           { name: 'Juego de sábanas', type: 'home', method: 'product', price: 60000, url: 'https://www.mercadopago.com.ar/' },
         ],

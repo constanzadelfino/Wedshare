@@ -1,4 +1,4 @@
-// Arma la cuenta del video demo: un casamiento "Ana y Bruno" igual al ejemplo de la landing,
+// Arma la cuenta del video demo: un casamiento "Ana y Bruno" como el de la landing, con datos que parecen reales,
 // pero con dueño real (se entra desde la app) e invitados cargados, algunos ya confirmados.
 // Se puede correr de nuevo para dejarlo como al principio (por ejemplo, después de grabar).
 // Uso: npm run seed:demo  (la primera vez crea la cuenta e imprime la contraseña).
@@ -134,7 +134,7 @@ async function main() {
       name: 'Ana y Bruno',
       coupleNames: 'Ana y Bruno',
       date: day('2027-03-20'),
-      venue: 'Salón de ejemplo',
+      venue: 'Palacio Sans Souci',
       playlistEnabled: true,
       spotifyPlaylistUrl: 'https://open.spotify.com/playlist/0I0Jm0IgmBgo5tKCmmL2BT?si=53ea9582415c4aa9&pt=57b220df7f06337cbc24aa1db4ca9f59',
       giftsEnabled: true,
@@ -149,9 +149,9 @@ async function main() {
       storyText:
         'Nos conocimos en la facultad, en una clase a la que ninguno de los dos quería ir. Desde ese día no dejamos de elegirnos.',
       closingPhrase: 'Te esperamos para celebrar juntos.',
-      giftAlias: 'ana.bruno.ejemplo',
-      giftHolder: 'Ana Ejemplo',
-      giftBank: 'Banco de ejemplo',
+      giftAlias: 'ana.bruno.wedshare',
+      giftHolder: 'Ana Fernández',
+      giftBank: 'Banco Nación',
       giftMailbox: true,
       items: {
         create: [
@@ -159,22 +159,31 @@ async function main() {
             kind: 'civil',
             date: day('2027-03-18'),
             time: '11:00',
-            venueName: 'Registro Civil de ejemplo',
-            address: 'Dirección de ejemplo 789',
+            venueName: 'Registro Civil San Isidro',
+            address: 'Moreno 305, B1642 San Isidro, Provincia de Buenos Aires',
+            placeId: 'ChIJu9hj3DawvJURfYHQJGtdkKU',
+            latitude: -34.4725544,
+            longitude: -58.516686,
           },
           {
             kind: 'ceremony',
             date: day('2027-03-20'),
             time: '17:30',
-            venueName: 'Capilla de ejemplo',
-            address: 'Dirección de ejemplo 123',
+            venueName: 'Catedral de San Isidro',
+            address: 'Av. del Libertador 16200, B1642 San Isidro, Provincia de Buenos Aires',
+            placeId: 'ChIJ4bmrJzOwvJURRsgiXV9QjkE',
+            latitude: -34.4671456,
+            longitude: -58.5091162,
           },
           {
             kind: 'party',
             date: day('2027-03-20'),
             time: '20:30',
-            venueName: 'Salón de ejemplo',
-            address: 'Dirección de ejemplo 456',
+            venueName: 'Palacio Sans Souci',
+            address: 'Paz 705, B1644 Victoria, Provincia de Buenos Aires',
+            placeId: 'ChIJx4OBdu2vvJURnGk1wbuFL8k',
+            latitude: -34.445773,
+            longitude: -58.5426716,
           },
         ],
       },
@@ -182,7 +191,7 @@ async function main() {
         create: [
           { name: 'Luna de miel', type: 'honeymoon', method: 'transfer' },
           { name: 'Cena para dos', type: 'experience', method: 'transfer', price: 80000 },
-          // Links de ejemplo: llevan a la página de Mercado Pago, no a un pago real.
+          // Llevan a la página de Mercado Pago, no a un pago real.
           { name: 'Escapada de fin de semana', type: 'experience', method: 'payment', price: 150000, url: 'https://www.mercadopago.com.ar/' },
           { name: 'Juego de sábanas', type: 'home', method: 'product', price: 60000, url: 'https://www.mercadopago.com.ar/' },
           { name: 'Cafetera', type: 'home', method: 'product', price: 95000, url: 'https://www.mercadopago.com.ar/', given: true },
