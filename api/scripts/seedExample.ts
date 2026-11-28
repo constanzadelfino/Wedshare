@@ -84,6 +84,9 @@ async function main() {
         create: [
           { name: 'Luna de miel', type: 'honeymoon', method: 'transfer' },
           { name: 'Cena para dos', type: 'experience', method: 'transfer', price: 80000 },
+          // Links de ejemplo: llevan a la página de Mercado Pago, no a un pago real.
+          { name: 'Escapada de fin de semana', type: 'experience', method: 'payment', price: 150000, url: 'https://www.mercadopago.com.ar/' },
+          { name: 'Juego de sábanas', type: 'home', method: 'product', price: 60000, url: 'https://www.mercadopago.com.ar/' },
         ],
       },
     },
