@@ -92,14 +92,14 @@ async function main() {
     },
   });
 
-  const [cover1, cover2, cover3, story, album1, album2] = await Promise.all(
-    ['pareja.jpg', 'pareja-atardecer.jpg', 'pareja-campo.jpg', 'novia-damas.jpg', 'ramo.jpg', 'ceremonia.jpg'].map(
+  const [cover1, cover2, cover3, album1, album2] = await Promise.all(
+    ['pareja.jpg', 'pareja-atardecer.jpg', 'pareja-campo.jpg', 'ramo.jpg', 'ceremonia.jpg'].map(
       (file) => uploadPhoto(event.id, file),
     ),
   );
   await prisma.event.update({
     where: { id: event.id },
-    data: { coverPhotos: [cover1, cover2, cover3], storyPhoto: story, albumPhotos: [album1, album2, cover2, cover3] },
+    data: { coverPhotos: [cover1, cover2, cover3], storyPhoto: cover1, albumPhotos: [album1, album2, cover2, cover3] },
   });
 
   console.log(`Listo. Vista previa: /invitacion/vista-previa/${event.previewToken}`);
