@@ -133,6 +133,14 @@ export function RsvpDialog({ invitation, rsvp }: Props) {
         </div>
 
         <div className="flex flex-col gap-1 border-t border-line px-6 pt-4 pb-5">
+          {/* CP46: sin ninguna respuesta el botón queda deshabilitado; se explica por qué. */}
+          {!rsvp.canSubmit && (
+            <p className="m-0 mb-2 text-center text-[14px] leading-[1.5] text-muted">
+              {guests.length === 1
+                ? 'Elegí si asistís o no para poder enviar tu respuesta.'
+                : 'Elegí si asiste o no al menos una persona para poder enviar la respuesta.'}
+            </p>
+          )}
           {rsvp.canSubmit && rsvp.pendingNames.length > 0 && (
             <p className="m-0 mb-2 text-center text-[14px] leading-[1.5] text-muted">
               {joinNames(rsvp.pendingNames)} {rsvp.pendingNames.length === 1 ? 'queda pendiente' : 'quedan pendientes'}.
