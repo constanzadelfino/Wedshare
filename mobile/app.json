@@ -52,7 +52,14 @@
         }
       ],
       "expo-web-browser",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#8A6A2F"
+        }
+      ]
     ],
     "scheme": "wedshare",
     "experiments": {
